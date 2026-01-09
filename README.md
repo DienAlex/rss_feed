@@ -221,15 +221,15 @@ python generate_email.py articles.json -o newsletter.html -m 10
 # Use a custom template
 python generate_email.py articles.json -o newsletter.html -t my_template.html
 
-# Use the new Atlas-style template
-python generate_email.py articles.json -o newsletter.html -t "atlas-rss-newsletter (1).html"
+# Use the newsletter template
+python generate_email.py articles.json -o newsletter.html -t rss-newsletter.html
 ```
 
-**Note**: Check out `atlas-rss-newsletter-sample.html` to see a fully populated example of the newsletter with sample content.
+**Note**: Check out `rss-newsletter-sample.html` to see a fully populated example of the newsletter with sample content.
 
 ### Email Template Features
 
-The new template (`atlas-rss-newsletter (1).html`) features a Morning Brew-inspired design with:
+The newsletter template (`rss-newsletter.html`) features a Morning Brew-inspired design with:
 
 - **Professional masthead** - "ALEX'S PERSONAL NEWSFEED" branding (easily customizable)
 - **Responsive design** - Looks great on desktop and mobile
@@ -245,80 +245,19 @@ The new template (`atlas-rss-newsletter (1).html`) features a Morning Brew-inspi
 
 The generated newsletter includes several key sections. Here's what it looks like with real content:
 
-#### Header & Stats
-```
-ALEX'S PERSONAL NEWSFEED
-Career Intelligence Digest
+#### Header & Stats Section
 
-Wednesday, January 8, 2026
+![Newsletter Header and Stats](emailsample1.png)
 
-This Week's Numbers
-Articles: 12  |  Sources: 8  |  Topics: 5  |  Read Time: 18m
-```
+The header features the customizable "ALEX'S PERSONAL NEWSFEED" branding, intro message, and a stats dashboard showing article count, sources, topics, and estimated read time.
 
-#### Featured Story Example
-```
-ARTIFICIAL INTELLIGENCE
+#### Featured Story Section
 
-OpenAI Unveils GPT-5, Promising Major Leap in Reasoning Capabilities
+![Featured Story Example](emailsample2.png)
 
-OpenAI announced GPT-5 this morning, claiming it represents the biggest jump in AI
-reasoning since GPT-4's debut. The model can now solve complex multi-step problems
-without explicit prompting and demonstrated near-human performance on graduate-level
-exams. CEO Sam Altman called it "the first model that can truly think through problems
-like a human expert."
+The featured story section highlights the top article with an extended description. In this example, it showcases the JPMorgan proxy adviser story from the Wall Street Journal.
 
-TechCrunch · Jan 8, 2026 · 5 min read
-```
-
-#### Article List Example
-```
-REMOTE WORK
-
-Meta Backtracks on Office Return Policy After Talent Exodus
-
-Three months after mandating a full five-day return to office, Meta quietly reversed
-course yesterday. Internal documents show the company lost 18% of its senior engineers
-to competitors offering remote flexibility. The new policy allows three remote days
-per week.
-
-Bloomberg · Jan 7, 2026
-
----
-
-CAREER DEVELOPMENT
-
-The New Premium Skill: AI Prompt Engineering Salaries Hit $250K
-
-Anthropic and OpenAI are now offering quarter-million dollar packages for prompt
-engineers—professionals who craft optimal AI instructions. The role didn't exist two
-years ago. Now it's among tech's hottest jobs, requiring linguistics knowledge,
-technical savvy, and creative problem-solving.
-
-Wall Street Journal · Jan 6, 2026
-```
-
-#### Sector Spotlight Example
-```
-SECTOR SPOTLIGHT
-
-Climate Tech — Investment in climate technology doubled to $87B in 2025, driven by
-breakthrough battery tech and carbon capture innovations. Clean energy jobs now
-outnumber fossil fuel positions 3:1 in the US. Major players like Stripe and Shopify
-are aggressively recruiting engineers with sustainability expertise.
-```
-
-#### Quick Bites Example
-```
-QUICK BITES
-
-→ Google announces Project Starlight, an AI that writes production-ready code (Verge)
-→ LinkedIn launches "Skill Certificates" to verify professional expertise (LinkedIn)
-→ Tech layoffs drop 60% year-over-year as hiring rebounds (Layoffs.fyi)
-→ Developer survey: 78% now use AI coding assistants daily (Stack Overflow)
-```
-
-A complete sample newsletter with filled-in content is available in `atlas-rss-newsletter-sample.html` for reference.
+A complete sample newsletter with additional sections (article list, sector spotlight, quick bites) is available in `rss-newsletter-sample.html` for reference.
 
 ### Using with n8n
 
@@ -404,9 +343,10 @@ rss_feed/
 ├── test_feeds.py                      # Feed testing utility
 ├── config.yaml                        # Main configuration file
 ├── config.example.yaml                # Example configuration template
-├── atlas-rss-newsletter (1).html     # HTML email template (with placeholders)
-├── atlas-rss-newsletter-sample.html  # Sample newsletter with filled content
-├── email_template.html                # Legacy HTML email template
+├── rss-newsletter.html                # HTML email template (with placeholders)
+├── rss-newsletter-sample.html         # Sample newsletter with filled content
+├── emailsample1.png                   # Newsletter header screenshot
+├── emailsample2.png                   # Featured story screenshot
 ├── requirements.txt                   # Python dependencies
 ├── .gitignore                        # Git ignore patterns
 ├── README.md                         # Main documentation

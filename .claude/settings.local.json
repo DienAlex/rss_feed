@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(python:*)",
-      "Bash(py rss_aggregator.py:*)"
+      "Bash(py rss_aggregator.py:*)",
+      "Bash(ls:*)"
     ],
     "deny": [],
     "ask": []
