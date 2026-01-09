@@ -1,0 +1,102 @@
+# RSS Feed Aggregator Configuration
+# Topics: Human/Durable Skills, Workforce Development, Early-Career Jobs, Job Market for College Students
+
+# n8n Webhook Configuration
+webhook:
+  url: "https://your-n8n-instance.com/webhook/rss-feed"  # Replace with your n8n webhook URL
+  enabled: true
+  batch_size: 10  # Number of articles to send in each webhook call
+
+# RSS Feed Sources
+feeds:
+  # Human Skills / Durable Skills / Soft Skills / AI Skills
+  - name: "Harvard Business Review - AI & Skills"
+    url: "https://hbr.org/topic/artificial-intelligence.rss"
+    category: "skills_ai"
+    enabled: true
+
+  - name: "MIT Sloan Management Review - Skills"
+    url: "https://sloanreview.mit.edu/topic/talent-and-hr/feed/"
+    category: "skills_development"
+    enabled: true
+
+  - name: "LinkedIn Learning Blog"
+    url: "https://www.linkedin.com/blog/learning/feed"
+    category: "skills_development"
+    enabled: true
+
+  # Workforce Development News
+  - name: "Workforce Development News"
+    url: "https://www.shrm.org/resourcesandtools/hr-topics/talent-acquisition/pages/default.aspx?feed=rss"
+    category: "workforce_development"
+    enabled: true
+
+  - name: "Department of Labor News"
+    url: "https://blog.dol.gov/feed"
+    category: "workforce_development"
+    enabled: true
+
+  - name: "Workforce Management News"
+    url: "https://www.workforce.com/feed"
+    category: "workforce_development"
+    enabled: true
+
+  # Early-Career / Entry-Level Jobs & Career Advice
+  - name: "The Muse - Entry Level"
+    url: "https://www.themuse.com/advice/rss"
+    category: "early_career"
+    enabled: true
+
+  - name: "Glassdoor Blog - Career Advice"
+    url: "https://www.glassdoor.com/blog/feed/"
+    category: "early_career"
+    enabled: true
+
+  - name: "Indeed Career Guide"
+    url: "https://www.indeed.com/career-advice/rss"
+    category: "early_career"
+    enabled: true
+
+  # College Student Job Market & Career Tips
+  - name: "National Association of Colleges and Employers"
+    url: "https://www.naceweb.org/rss/"
+    category: "college_students"
+    enabled: true
+
+  - name: "College Career Life"
+    url: "https://www.collegecareerlife.com/feed/"
+    category: "college_students"
+    enabled: true
+
+# Filtering Options
+filters:
+  keywords:
+    include:
+      - "soft skills"
+      - "durable skills"
+      - "human skills"
+      - "entry-level"
+      - "early career"
+      - "college students"
+      - "workforce development"
+      - "AI skills"
+      - "future of work"
+      - "career development"
+      - "job search"
+      - "resume"
+      - "interview"
+    exclude:
+      - "spam"
+      - "advertisement"
+
+  # Maximum age of articles in days
+  max_age_days: 21
+
+# Scheduling (if you want to run this as a cron job)
+schedule:
+  frequency: "hourly"  # Options: hourly, daily, weekly
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "rss_aggregator.log"

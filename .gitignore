@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Config files with sensitive data
+config.local.yaml
+*.local.yaml
+.env
+.env.local
+
+# Logs
+*.log
+logs/
+
+# Output files
+test.json
+articles.json
+*.html
+!email_template.html
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
