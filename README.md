@@ -1,15 +1,33 @@
 # RSS Feed Aggregator for Career Development Topics
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![YAML](https://img.shields.io/badge/YAML-CB171E?style=for-the-badge&logo=yaml&logoColor=white) ![RSS](https://img.shields.io/badge/RSS-FFA500?style=for-the-badge&logo=rss&logoColor=white) ![AI](https://img.shields.io/badge/AI_Powered-412991?style=for-the-badge&logo=artificial-intelligence&logoColor=white)
+
 A Python-based RSS feed aggregator focused on career development, workforce trends, and skills in the age of AI. Features intelligent keyword filtering, relevance scoring, and seamless integration with n8n workflows for automated content distribution.
 
-## Topics Covered
+---
+
+## 📖 Table of Contents
+
+- [Topics Covered](#-topics-covered)
+- [Features](#-features)
+- [Quick Start](#-quick-start)
+- [Installation](#-installation)
+- [Configuration](#️-configuration)
+- [Usage](#-usage)
+- [n8n Integration](#-n8n-integration)
+- [HTML Email Export](#-html-email-export)
+- [Project Structure](#-project-structure)
+
+---
+
+## 📚 Topics Covered
 
 - Human skills / Durable skills / Soft skills / Skills in the age of AI
 - Workforce development news
 - Early-career jobs / Entry-level career opportunities
 - Career advice for college students and job seekers
 
-## Features
+## ✨ Features
 
 - **Multi-source aggregation**: Fetches RSS feeds from Harvard Business Review, MIT Sloan, LinkedIn, SHRM, and more
 - **Smart filtering**: Keyword-based filtering with include/exclude lists and date-based filtering
@@ -20,11 +38,11 @@ A Python-based RSS feed aggregator focused on career development, workforce tren
 - **Easy configuration**: YAML-based configuration for feeds, filters, and webhooks
 - **Command-line interface**: Multiple options for testing, debugging, and production use
 
-## Quick Start
+## 🚀 Quick Start
 
 Check out the [QUICKSTART.md](QUICKSTART.md) for a 5-minute setup guide!
 
-## Installation
+## 📦 Installation
 
 1. **Clone this repository**:
 ```bash
@@ -43,7 +61,7 @@ cp config.yaml config.local.yaml
 # Edit config.local.yaml with your settings
 ```
 
-## Configuration
+## ⚙️ Configuration
 
 ### 1. Set up your n8n webhook
 
@@ -97,7 +115,7 @@ filters:
   max_age_days: 7  # Only articles from last 7 days
 ```
 
-## Usage
+## 💻 Usage
 
 ### Basic usage
 
@@ -121,7 +139,7 @@ python rss_aggregator.py --no-webhook
 python rss_aggregator.py --config my-config.yaml --save output.json
 ```
 
-## n8n Integration
+## 🔗 n8n Integration
 
 ### Webhook Payload Format
 
@@ -165,7 +183,7 @@ The tool sends data to your n8n webhook in the following format:
 - **Content curation**: Filter and categorize articles for different teams
 - **Analytics**: Track trending topics and popular sources
 
-## Scheduling
+## ⏰ Scheduling
 
 ### Windows (Task Scheduler)
 
@@ -194,7 +212,7 @@ Add to crontab:
 0 */6 * * * cd /path/to/rss_feed && python rss_aggregator.py
 ```
 
-## HTML Email Export
+## 📧 HTML Email Export
 
 Generate beautiful HTML emails from your aggregated articles using the included email generator:
 
@@ -219,17 +237,17 @@ python generate_email.py articles.json -o newsletter.html
 python generate_email.py articles.json -o newsletter.html -m 10
 
 # Use a custom template
-python generate_email.py articles.json -o newsletter.html -t my_template.html
+python generate_email.py articles.json -o newsletter.html -t templates/my_template.html
 
 # Use the newsletter template
-python generate_email.py articles.json -o newsletter.html -t rss-newsletter.html
+python generate_email.py articles.json -o newsletter.html -t templates/rss-newsletter.html
 ```
 
-**Note**: Check out `rss-newsletter-sample.html` to see a fully populated example of the newsletter with sample content.
+**Note**: Check out `templates/rss-newsletter-sample.html` to see a fully populated example of the newsletter with sample content.
 
 ### Email Template Features
 
-The newsletter template (`rss-newsletter.html`) features a Morning Brew-inspired design with:
+The newsletter template (`templates/rss-newsletter.html`) features a Morning Brew-inspired design with:
 
 - **Professional masthead** - "ALEX'S PERSONAL NEWSFEED" branding (easily customizable)
 - **Responsive design** - Looks great on desktop and mobile
@@ -247,17 +265,17 @@ The generated newsletter includes several key sections. Here's what it looks lik
 
 #### Header & Stats Section
 
-![Newsletter Header and Stats](emailsample1.png)
+![Newsletter Header and Stats](assets/images/emailsample1.png)
 
 The header features the customizable "ALEX'S PERSONAL NEWSFEED" branding, intro message, and a stats dashboard showing article count, sources, topics, and estimated read time.
 
 #### Featured Story Section
 
-![Featured Story Example](emailsample2.png)
+![Featured Story Example](assets/images/emailsample2.png)
 
 The featured story section highlights the top article with an extended description. In this example, it showcases the JPMorgan proxy adviser story from the Wall Street Journal.
 
-A complete sample newsletter with additional sections (article list, sector spotlight, quick bites) is available in `rss-newsletter-sample.html` for reference.
+A complete sample newsletter with additional sections (article list, sector spotlight, quick bites) is available in `templates/rss-newsletter-sample.html` for reference.
 
 ### Using with n8n
 
@@ -268,7 +286,7 @@ You can integrate the HTML email generation into your n8n workflow:
 3. Use n8n's Email node to send the generated HTML
 4. Schedule this workflow to send daily/weekly digests
 
-## Logging
+## 📝 Logging
 
 Logs are written to `rss_aggregator.log` by default. Configure logging in `config.yaml`:
 
@@ -278,7 +296,7 @@ logging:
   file: "rss_aggregator.log"
 ```
 
-## Testing
+## 🧪 Testing
 
 Before running in production:
 
@@ -296,7 +314,7 @@ python rss_aggregator.py --no-webhook --save test.json
 python rss_aggregator.py
 ```
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 ### No articles found
 - Check if the RSS feed URLs are still valid
@@ -314,7 +332,7 @@ python rss_aggregator.py
 - Check the logs for specific error messages
 - Disable problematic feeds in `config.yaml`
 
-## Customization
+## 🎨 Customization
 
 ### Adding new feeds
 
@@ -334,27 +352,30 @@ Organize feeds with custom categories:
 
 Use these categories in n8n to route content appropriately.
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 rss_feed/
-├── rss_aggregator.py                  # Main RSS aggregator application
-├── generate_email.py                  # HTML email generator script
-├── test_feeds.py                      # Feed testing utility
-├── config.yaml                        # Main configuration file
-├── config.example.yaml                # Example configuration template
-├── rss-newsletter.html                # HTML email template (with placeholders)
-├── rss-newsletter-sample.html         # Sample newsletter with filled content
-├── emailsample1.png                   # Newsletter header screenshot
-├── emailsample2.png                   # Featured story screenshot
-├── requirements.txt                   # Python dependencies
-├── .gitignore                        # Git ignore patterns
-├── README.md                         # Main documentation
-├── QUICKSTART.md                     # Quick start guide
-└── rss_aggregator.log                # Log file (generated)
+├── assets/
+│   └── images/
+│       ├── emailsample1.png          # Newsletter header screenshot
+│       └── emailsample2.png          # Featured story screenshot
+├── templates/
+│   ├── rss-newsletter.html           # HTML email template (with placeholders)
+│   └── rss-newsletter-sample.html    # Sample newsletter with filled content
+├── rss_aggregator.py                 # Main RSS aggregator application
+├── generate_email.py                 # HTML email generator script
+├── test_feeds.py                     # Feed testing utility
+├── config.yaml                       # Main configuration file
+├── config.example.yaml               # Example configuration template
+├── requirements.txt                  # Python dependencies
+├── .gitignore                       # Git ignore patterns
+├── README.md                        # Main documentation
+├── QUICKSTART.md                    # Quick start guide
+└── rss_aggregator.log               # Log file (generated)
 ```
 
-## Contributing
+## 🤝 Contributing
 
 Contributions are welcome! To contribute:
 
@@ -375,15 +396,29 @@ Contributions are welcome! To contribute:
 - Improve the relevance scoring algorithm
 - Add unit tests
 
-## License
+## 📄 License
 
 MIT License - see [LICENSE](LICENSE) file for details.
 
-## Support
+## 💬 Support
 
 - **Issues**: Report bugs or request features via [GitHub Issues](https://github.com/yourusername/rss_feed/issues)
 - **Discussions**: Ask questions or share ideas in [GitHub Discussions](https://github.com/yourusername/rss_feed/discussions)
 
-## Acknowledgments
+## 🙏 Acknowledgments
 
 This tool aggregates content from various RSS feeds for educational and career development purposes. Please respect the terms of service and copyright of the original content sources.
+
+---
+
+<div align="center">
+
+### Built With
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![YAML](https://img.shields.io/badge/YAML-CB171E?style=for-the-badge&logo=yaml&logoColor=white)
+
+**Made with ❤️ for career development professionals**
+
+[⬆ Back to Top](#rss-feed-aggregator-for-career-development-topics)
+
+</div>

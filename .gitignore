@@ -21,8 +21,9 @@ logs/
 # Output files
 test.json
 articles.json
-*.html
-!email_template.html
+newsletter.html
+output.html
+*.local.html
 
 # IDE
 .vscode/
