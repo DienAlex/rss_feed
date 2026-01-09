@@ -6,28 +6,28 @@ A Python-based RSS feed aggregator focused on career development, workforce tren
 
 ---
 
-## 📖 Table of Contents
+## Table of Contents
 
-- [Topics Covered](#-topics-covered)
-- [Features](#-features)
-- [Quick Start](#-quick-start)
-- [Installation](#-installation)
-- [Configuration](#️-configuration)
-- [Usage](#-usage)
-- [n8n Integration](#-n8n-integration)
-- [HTML Email Export](#-html-email-export)
-- [Project Structure](#-project-structure)
+- [Topics Covered](#topics-covered)
+- [Features](#features)
+- [Quick Start](#quick-start)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Usage](#usage)
+- [n8n Integration](#n8n-integration)
+- [HTML Email Export](#html-email-export)
+- [Project Structure](#project-structure)
 
 ---
 
-## 📚 Topics Covered
+## Topics Covered
 
 - Human skills / Durable skills / Soft skills / Skills in the age of AI
 - Workforce development news
 - Early-career jobs / Entry-level career opportunities
 - Career advice for college students and job seekers
 
-## ✨ Features
+## Features
 
 - **Multi-source aggregation**: Fetches RSS feeds from Harvard Business Review, MIT Sloan, LinkedIn, SHRM, and more
 - **Smart filtering**: Keyword-based filtering with include/exclude lists and date-based filtering
@@ -38,11 +38,11 @@ A Python-based RSS feed aggregator focused on career development, workforce tren
 - **Easy configuration**: YAML-based configuration for feeds, filters, and webhooks
 - **Command-line interface**: Multiple options for testing, debugging, and production use
 
-## 🚀 Quick Start
+## Quick Start
 
 Check out the [QUICKSTART.md](QUICKSTART.md) for a 5-minute setup guide!
 
-## 📦 Installation
+## Installation
 
 1. **Clone this repository**:
 ```bash
@@ -61,7 +61,7 @@ cp config.yaml config.local.yaml
 # Edit config.local.yaml with your settings
 ```
 
-## ⚙️ Configuration
+## Configuration
 
 ### 1. Set up your n8n webhook
 
@@ -115,7 +115,7 @@ filters:
   max_age_days: 7  # Only articles from last 7 days
 ```
 
-## 💻 Usage
+## Usage
 
 ### Basic usage
 
@@ -139,7 +139,7 @@ python rss_aggregator.py --no-webhook
 python rss_aggregator.py --config my-config.yaml --save output.json
 ```
 
-## 🔗 n8n Integration
+## n8n Integration
 
 ### Webhook Payload Format
 
@@ -183,7 +183,7 @@ The tool sends data to your n8n webhook in the following format:
 - **Content curation**: Filter and categorize articles for different teams
 - **Analytics**: Track trending topics and popular sources
 
-## ⏰ Scheduling
+## Scheduling
 
 ### Windows (Task Scheduler)
 
@@ -212,7 +212,7 @@ Add to crontab:
 0 */6 * * * cd /path/to/rss_feed && python rss_aggregator.py
 ```
 
-## 📧 HTML Email Export
+## HTML Email Export
 
 Generate beautiful HTML emails from your aggregated articles using the included email generator:
 
@@ -286,7 +286,7 @@ You can integrate the HTML email generation into your n8n workflow:
 3. Use n8n's Email node to send the generated HTML
 4. Schedule this workflow to send daily/weekly digests
 
-## 📝 Logging
+## Logging
 
 Logs are written to `rss_aggregator.log` by default. Configure logging in `config.yaml`:
 
@@ -296,7 +296,7 @@ logging:
   file: "rss_aggregator.log"
 ```
 
-## 🧪 Testing
+## Testing
 
 Before running in production:
 
@@ -314,7 +314,7 @@ python rss_aggregator.py --no-webhook --save test.json
 python rss_aggregator.py
 ```
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### No articles found
 - Check if the RSS feed URLs are still valid
@@ -332,7 +332,7 @@ python rss_aggregator.py
 - Check the logs for specific error messages
 - Disable problematic feeds in `config.yaml`
 
-## 🎨 Customization
+## Customization
 
 ### Adding new feeds
 
@@ -352,7 +352,7 @@ Organize feeds with custom categories:
 
 Use these categories in n8n to route content appropriately.
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 rss_feed/
@@ -375,7 +375,7 @@ rss_feed/
 └── rss_aggregator.log               # Log file (generated)
 ```
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! To contribute:
 
@@ -396,16 +396,16 @@ Contributions are welcome! To contribute:
 - Improve the relevance scoring algorithm
 - Add unit tests
 
-## 📄 License
+## License
 
 MIT License - see [LICENSE](LICENSE) file for details.
 
-## 💬 Support
+## Support
 
 - **Issues**: Report bugs or request features via [GitHub Issues](https://github.com/yourusername/rss_feed/issues)
 - **Discussions**: Ask questions or share ideas in [GitHub Discussions](https://github.com/yourusername/rss_feed/discussions)
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 This tool aggregates content from various RSS feeds for educational and career development purposes. Please respect the terms of service and copyright of the original content sources.
 
@@ -417,7 +417,7 @@ This tool aggregates content from various RSS feeds for educational and career d
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![YAML](https://img.shields.io/badge/YAML-CB171E?style=for-the-badge&logo=yaml&logoColor=white)
 
-**Made with ❤️ for career development professionals**
+**Made for career development professionals**
 
 [⬆ Back to Top](#rss-feed-aggregator-for-career-development-topics)
 
